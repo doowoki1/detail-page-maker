@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상세페이지 메이커 — 사진·설명 넣으면 쇼핑몰 상세 이미지 무료 완성</title>
+<meta name="description" content="상품 사진과 장점만 넣으면 쿠팡·스마트스토어용 세로 상세페이지 이미지를 무료로 만듭니다. 로그인 없음, 워터마크 없음, 사진은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:title" content="상세페이지 메이커 — 사진·설명 넣으면 쇼핑몰 상세 이미지 무료 완성">
+<meta property="og:description" content="로그인·워터마크 없이 브라우저에서 바로 만드는 쇼핑몰 상세페이지 이미지.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"상세페이지 메이커","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"상품 사진과 설명으로 쇼핑몰 상세페이지 이미지를 브라우저에서 무료로 만드는 도구"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif;background:#f3f4f6;color:#111827}
+header{background:#111827;color:#fff;padding:26px 20px}header .in{max-width:1280px;margin:auto}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:8px 0 0;color:#d1d5db;line-height:1.6}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.badge{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.wrap{display:grid;grid-template-columns:420px 1fr;gap:18px;padding:18px;max-width:1280px;margin:auto;align-items:start}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 14px #00000014}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.step{border:2px solid #e5e7eb;background:#fff;border-radius:14px;padding:10px 6px;font-weight:800;cursor:pointer;color:#6b7280}
+.step.on{border-color:#ff5a3c;color:#ff5a3c;background:#fff4f0}
+.panel{display:none}.panel.on{display:block}
+label{display:block;font-weight:800;margin:16px 0 6px;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:11px;font:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:2px solid #e5e7eb;background:#fff;border-radius:13px;padding:11px 6px;font-weight:800;cursor:pointer}
+.seg button small{display:block;font-weight:500;color:#6b7280;margin-top:3px;font-size:12px}
+.seg button.on{border-color:#ff5a3c;background:#fff4f0;color:#c2410c}
+button.primary{border:0;border-radius:13px;padding:15px 16px;font-weight:900;cursor:pointer;background:#ff5a3c;color:#fff;width:100%;margin-top:18px;font-size:16px}
+button.ghost{border:0;border-radius:13px;padding:13px 16px;font-weight:800;cursor:pointer;background:#eef2ff;width:100%;margin-top:8px}
+#drop{border:2px dashed #cbd5e1;border-radius:16px;padding:26px 16px;text-align:center;color:#64748b;cursor:pointer;line-height:1.6}
+#drop.drag{border-color:#ff5a3c;background:#fff4f0}
+#thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb{position:relative}.thumb img{width:76px;height:76px;object-fit:cover;border-radius:11px;display:block}
+.thumb button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#111827;color:#fff;cursor:pointer;font-weight:900}
+.thumb span{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font-size:11px;border-radius:6px;padding:2px 6px}
+.hint{font-size:13px;color:#64748b;line-height:1.6}
+#previewWrap{overflow:auto;max-height:calc(100vh - 170px);text-align:center;position:sticky;top:14px}
+#preview{width:min(520px,100%);box-shadow:0 8px 30px #0003;background:#fff}
+.faq{max-width:1280px;margin:0 auto 26px;padding:0 18px}.faq .card{line-height:1.7}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.swatch{border:2px solid #e5e7eb;border-radius:13px;padding:10px 6px;background:#fff;cursor:pointer;font-weight:800}
+.swatch i{display:block;height:26px;border-radius:8px;margin-bottom:6px}
+.swatch.on{border-color:#111827}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.checks label{margin:0;font-weight:600;display:flex;gap:8px;align-items:center;background:#f9fafb;border-radius:10px;padding:10px}
+.checks input{width:auto}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.presets button{border:2px solid #e5e7eb;background:#fff;border-radius:13px;padding:11px 6px;font-weight:800;cursor:pointer}
+.presets button.on{border-color:#ff5a3c;background:#fff4f0}
+#preview.zoom{width:860px;max-width:none}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}#previewWrap{max-height:none;position:static;order:-1}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>상세페이지 메이커</h1>
+<p>상품 사진과 장점만 넣으면 쇼핑몰에 올릴 세로 상세페이지 이미지가 완성돼요.</p>
+<div class="badges"><span class="badge">무료 · 횟수 제한 없음</span><span class="badge">로그인 없음</span><span class="badge">워터마크 없음</span><span class="badge">사진 서버 전송 없음</span></div>
+</div></header>
+
+<div class="wrap">
+<section class="card">
+<div class="steps">
+<button class="step on" data-step="1">1단계<br>사진·상품명</button>
+<button class="step" data-step="2">2단계<br>장점·분량</button>
+<button class="step" data-step="3">3단계<br>저장</button>
+</div>
+
+<div class="panel on" id="panel1">
+<div id="drop"><strong>상품 사진 올리기</strong><br>클릭하거나 끌어다 놓거나 붙여넣으세요<br><small>여러 장 가능 · 첫 사진이 대표 이미지</small></div>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<div id="thumbs"></div>
+<label for="name">상품명</label><input id="name" value="국산 양면 풋파일 각질 제거기">
+<label for="hook">한 줄 후킹</label><input id="hook" value="거칠어진 발뒤꿈치, 집에서 매끈하게">
+<button class="ghost" id="hookBtn" type="button">후킹 문구 다른 안으로 바꾸기</button>
+<div class="row">
+<div><label for="price">판매가</label><input id="price" value="12,900원"></div>
+<div><label for="wasPrice">정가 (선택)</label><input id="wasPrice" value="19,900원"></div>
+</div>
+<button class="primary nav" data-go="2" type="button">다음: 장점 적기</button>
+</div>
+
+<div class="panel" id="panel2">
+<label>페이지 분량</label>
+<div class="seg" id="lengthSeg">
+<button type="button" data-v="short">짧은 길이<small>SNS·가벼운 소개</small></button>
+<button type="button" data-v="medium" class="on">중간 길이<small>일반 커머스 판매용</small></button>
+<button type="button" data-v="long">긴 길이<small>고관여·프리미엄 제품</small></button>
+</div>
+<label for="target">누구에게 필요한 상품인가요?</label>
+<input id="target" value="발뒤꿈치 각질 때문에 샌들 신기 망설이는 분">
+<label for="problem">어떤 불편을 해결하나요?</label>
+<textarea id="problem">각질이 두꺼워지면 양말에 걸리고, 맨발을 내놓기도 신경 쓰이죠.</textarea>
+<label for="points">핵심 장점 (한 줄에 하나씩, 3개 추천)</label>
+<textarea id="points">양면으로 거친 각질부터 매끈한 마무리까지
+물로 씻어 다시 쓰는 위생적인 사용
+가볍고 손에 잡히는 그립감</textarea>
+<label for="desc">상품 설명</label>
+<textarea id="desc">샤워 후 부드러워진 발에 가볍게 문질러 주세요. 거친 면으로 묵은 각질을 정리하고, 고운 면으로 매끈하게 마무리하면 됩니다.</textarea>
+<label for="howto">사용법 (한 줄에 하나씩)</label>
+<textarea id="howto">발을 물에 불려 각질을 부드럽게 해주세요
+거친 면으로 가볍게 문질러 주세요
+고운 면으로 마무리하고 보습제를 발라주세요</textarea>
+<label for="spec">구성 / 규격</label><input id="spec" value="본품 1개 · 약 50g · 국내 제조">
+<label for="faq">자주 묻는 질문 (긴 길이에서 표시, 질문|답변 한 줄에 하나)</label>
+<textarea id="faq">매일 써도 되나요?|주 1~2회 가볍게 사용하는 것을 권합니다.
+씻어서 다시 쓸 수 있나요?|사용 후 물로 씻어 말려 보관하세요.</textarea>
+<label for="infoTable">상품 정보 표 (항목|내용 한 줄에 하나)</label>
+<textarea id="infoTable">제조국|대한민국
+구성|본품 1개
+소재|상세 설명 참조</textarea>
+<label for="shipping">배송 / 교환 안내</label>
+<textarea id="shipping">평일 오후 2시 이전 주문 시 당일 발송을 목표로 합니다.
+단순 변심 교환·반품은 상품 수령 후 7일 이내 문의해 주세요.</textarea>
+<label>보여줄 섹션</label>
+<div class="checks" id="sectionChecks">
+<label><input type="checkbox" id="showProblem" checked> 문제 제기</label>
+<label><input type="checkbox" id="showPoints" checked> 핵심 장점</label>
+<label><input type="checkbox" id="showDesc" checked> 상품 설명</label>
+<label><input type="checkbox" id="showInfo" checked> 정보 표·규격</label>
+<label><input type="checkbox" id="showHow" checked> 사용법</label>
+<label><input type="checkbox" id="showFaq" checked> FAQ</label>
+<label><input type="checkbox" id="showShip" checked> 배송·교환</label>
+<label><input type="checkbox" id="showCta" checked> 구매 유도</label>
+</div>
+<label for="notice">주의 문구</label><input id="notice" value="상처 부위에는 사용하지 마세요.">
+<button class="primary nav" data-go="3" type="button">다음: 저장하기</button>
+</div>
+
+<div class="panel" id="panel3">
+<label for="theme">템플릿 색상</label>
+<select id="theme">
+<option value="coral">코랄 (생활용품)</option><option value="green">그린 (식품·건강)</option>
+<option value="navy">네이비 (전자·남성)</option><option value="pink">핑크 (뷰티)</option>
+<option value="brown">브라운 (감성·수공예)</option><option value="mono">모노 (미니멀)</option>
+</select>
+<label>템플릿 미리보기</label>
+<div class="swatches" id="swatches"></div>
+<div class="row">
+<div><label for="accent">포인트 색상 직접 선택</label><input id="accent" type="color" value="#ff5a3c"></div>
+<div><label for="fontScale">글자 크기</label><select id="fontScale"><option value="0.92">작게</option><option value="1" selected>보통</option><option value="1.08">크게</option></select></div>
+</div>
+<label>판매처 프리셋</label>
+<div class="presets" id="presets">
+<button type="button" data-w="860">쿠팡·스마트스토어<br>860px</button>
+<button type="button" data-w="1000">카페24<br>1000px</button>
+<button type="button" data-w="1200">아임웹·자사몰<br>1200px</button>
+<button type="button" data-w="750">모바일 중심<br>750px</button>
+</div>
+<label for="width">저장 폭</label>
+<select id="width">
+<option value="860">860px (쿠팡·스마트스토어 권장)</option>
+<option value="848">848px</option>
+<option value="1000">1000px (고해상도)</option>
+<option value="750">750px (일부 플랫폼)</option><option value="1200">1200px (아임웹·자사몰)</option>
+</select>
+<button class="primary" id="download" type="button">상세페이지 이미지 다운로드 (PNG)</button>
+<button class="ghost" id="downloadJpg" type="button">JPG로 다운로드 (용량 작게)</button>
+<button class="ghost" id="downloadSplit" type="button">긴 이미지 나눠서 다운로드 (2000px씩)</button>
+<button class="ghost" id="sample" type="button">사진 없이 샘플로 보기</button>
+<button class="ghost" id="zoom" type="button">미리보기 크게 보기 / 원래대로</button>
+<button class="ghost" id="copyText" type="button">상품명·설명 문구 복사하기</button>
+<button class="ghost" id="exportJson" type="button">작업 내용 파일로 저장 (JSON)</button>
+<button class="ghost" id="importJsonBtn" type="button">작업 내용 불러오기 (JSON)</button>
+<input id="importJson" type="file" accept="application/json" hidden>
+<p class="hint">입력한 글자는 이 브라우저에만 자동 저장돼요. 사진은 서버로 전송되지 않습니다. 가격·효능 문구는 실제 상품 정보와 맞는지 저장 전에 확인하세요.</p>
+</div>
+</section>
+
+<section class="card" id="previewWrap"><canvas id="preview" width="860" height="1600"></canvas></section>
+</div>
+
+<section class="faq"><div class="card">
+<h2>자주 묻는 질문</h2>
+<p><strong>정말 무료인가요?</strong><br>네. 로그인 없이, 워터마크 없이, 횟수 제한 없이 쓸 수 있어요.</p>
+<p><strong>사진이 서버로 올라가나요?</strong><br>아니요. 모든 작업은 지금 쓰는 브라우저 안에서 처리돼요.</p>
+<p><strong>어느 쇼핑몰에 올릴 수 있나요?</strong><br>860px 폭이 쿠팡·스마트스토어 권장 규격이에요. 플랫폼마다 권장 폭이 다르면 저장 폭을 바꿔서 받으세요.</p>
+</div></section>
+
+<script>
+const $=id=>document.getElementById(id);
+let imgs=[],lengthMode='medium',hookIdx=0;
+const themes={coral:['#ff5a3c','#fff1ec'],green:['#159947','#ecfdf3'],navy:['#1e3a8a','#eff6ff'],pink:['#ec4899','#fdf2f8'],brown:['#92400e','#fef3c7'],mono:['#111827','#f3f4f6']};
+const fields=['name','hook','price','wasPrice','target','problem','points','desc','howto','spec','faq','notice','theme','width','infoTable','shipping','accent','fontScale'];
+const checkFields=['showProblem','showPoints','showDesc','showInfo','showHow','showFaq','showShip','showCta'];
+try{const saved=JSON.parse(localStorage.getItem('detail-maker')||'{}');fields.forEach(f=>{if(saved[f]!=null)$(f).value=saved[f]});if(saved.lengthMode)lengthMode=saved.lengthMode;checkFields.forEach(f=>{if(saved[f]!=null)$(f).checked=!!saved[f]})}catch(e){}
+document.querySelectorAll('#lengthSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lengthMode));
+
+function save(){const o={lengthMode};fields.forEach(f=>o[f]=$(f).value);checkFields.forEach(f=>o[f]=$(f).checked);try{localStorage.setItem('detail-maker',JSON.stringify(o))}catch(e){}}
+function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===n-1));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.step').forEach(s=>s.onclick=()=>goStep(+s.dataset.step));
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
+document.querySelectorAll('#lengthSeg button').forEach(b=>b.onclick=()=>{lengthMode=b.dataset.v;document.querySelectorAll('#lengthSeg button').forEach(x=>x.classList.toggle('on',x===b));save();draw()});
+
+function addFiles(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(f=>{const img=new Image();img.onload=()=>{imgs.push(img);thumb();draw()};img.src=URL.createObjectURL(f)})}
+$('drop').onclick=()=>$('files').click();
+$('files').onchange=e=>addFiles(e.target.files);
+['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop')addFiles(e.dataTransfer.files)}));
+document.addEventListener('paste',e=>{if(e.clipboardData)addFiles(e.clipboardData.files)});
+function thumb(){$('thumbs').innerHTML='';imgs.forEach((im,i)=>{const d=document.createElement('div');d.className='thumb';const t=document.createElement('img');t.src=im.src;const b=document.createElement('button');b.textContent='×';b.title='사진 지우기';b.onclick=()=>{imgs.splice(i,1);thumb();draw()};const s=document.createElement('span');s.textContent=i===0?'대표':(i+1);d.append(t,b,s);$('thumbs').appendChild(d)})}
+fields.forEach(f=>$(f).addEventListener('input',()=>{save();draw()}));checkFields.forEach(f=>$(f).addEventListener('change',()=>{save();draw()}));
+$('sample').onclick=()=>{imgs=[];thumb();draw()};
+$('hookBtn').onclick=()=>{const name=$('name').value.trim()||'이 상품';const opts=[name+', 써보면 차이가 느껴져요','매일 쓰는 물건일수록 제대로 골라야죠','복잡한 준비 없이 바로 시작하세요','한 번 쓰면 계속 찾게 되는 이유',name+' 하나로 충분해요'];$('hook').value=opts[hookIdx++%opts.length];save();draw()};
+
+function wrap(ctx,text,x,y,maxW,lh){let line='',yy=y;for(const ch of String(text)){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch}if(line)ctx.fillText(line,x,yy);return yy+lh}
+function lines(id){return $(id).value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function cover(ctx,img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore()}
+
+function draw(){
+ const W=+$('width').value,S=W/860,c=$('preview'),ctx=c.getContext('2d');
+ let [main,soft]=themes[$('theme').value]; if($('accent').value)main=$('accent').value; const FS=parseFloat($('fontScale').value)||1;
+ const points=lines('points'),how=lines('howto'),faqs=lines('faq');
+ const showProblem=lengthMode!=='short'&&$('showProblem').checked,showHow=lengthMode!=='short'&&$('showHow').checked,showFaq=lengthMode==='long'&&$('showFaq').checked; const infoRows=lines('infoTable'),shipLines=lines('shipping');
+ const extra=Math.max(0,imgs.length-1)*560;
+ let H=1620+points.length*92+extra;
+ if(showProblem)H+=390; if(showHow)H+=how.length*76+90; if(showFaq)H+=faqs.length*130+110; if($('showInfo').checked)H+=infoRows.length*58+40; if($('showShip').checked)H+=shipLines.length*44+120; if(!$('showPoints').checked)H-=points.length*92+112; if(!$('showDesc').checked&&lengthMode!=='short')H-=180; if(!$('showCta').checked)H-=140;
+ c.width=W;c.height=Math.round(H*S);ctx.scale(S,S);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,860,H);ctx.textAlign='center';
+ if(imgs[0])cover(ctx,imgs[0],0,0,860,760);
+ else{ctx.fillStyle=soft;ctx.fillRect(0,0,860,760);ctx.fillStyle=main;ctx.font='900 110px sans-serif';ctx.fillText('▦',430,390);ctx.font='700 30px sans-serif';ctx.fillText('상품 사진을 올려주세요',430,465)}
+ let y=838;
+ ctx.fillStyle=main;ctx.font='800 '+Math.round(34*FS)+'px sans-serif';y=wrap(ctx,$('hook').value,430,y,720,46);
+ ctx.fillStyle='#111827';ctx.font='900 '+Math.round(52*FS)+'px sans-serif';y=wrap(ctx,$('name').value,430,y+6,740,64);
+ if($('wasPrice').value.trim()){ctx.fillStyle='#9ca3af';ctx.font='500 30px sans-serif';const t=$('wasPrice').value;ctx.fillText(t,430,y+18);const w=ctx.measureText(t).width;ctx.strokeStyle='#9ca3af';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(430-w/2,y+8);ctx.lineTo(430+w/2,y+8);ctx.stroke();y+=44}
+ ctx.fillStyle=main;ctx.font='900 48px sans-serif';ctx.fillText($('price').value,430,y+30);y+=104;
+ if(showProblem){
+   ctx.fillStyle='#111827';ctx.font='900 38px sans-serif';ctx.fillText('이런 분께 필요해요',430,y);y+=54;
+   ctx.fillStyle='#374151';ctx.font='700 31px sans-serif';y=wrap(ctx,$('target').value,430,y,700,44);
+   ctx.fillStyle='#6b7280';ctx.font='400 29px sans-serif';y=wrap(ctx,$('problem').value,430,y+4,700,42)+44;
+ }
+ if($('showPoints').checked){ctx.fillStyle=soft;ctx.beginPath();ctx.roundRect(50,y,760,points.length*92+64,28);ctx.fill();y+=74;
+ points.forEach((p,i)=>{ctx.fillStyle=main;ctx.beginPath();ctx.arc(122,y-12,26,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.textAlign='center';ctx.fillText(i+1,122,y-2);ctx.fillStyle='#1f2937';ctx.font='700 31px sans-serif';ctx.textAlign='left';wrap(ctx,p,172,y,570,40);y+=92});
+ y+=48;}ctx.textAlign='center';
+ for(let i=1;i<imgs.length;i++){cover(ctx,imgs[i],50,y,760,520);y+=560}
+ if(lengthMode!=='short'&&$('showDesc').checked){
+   ctx.fillStyle='#111827';ctx.font='900 40px sans-serif';ctx.fillText('이렇게 좋아요',430,y);y+=56;
+   ctx.fillStyle='#4b5563';ctx.font='400 31px sans-serif';y=wrap(ctx,$('desc').value,430,y,700,46)+34;
+ }
+ ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.roundRect(50,y,760,118,24);ctx.fill();
+ ctx.fillStyle='#111827';ctx.font='800 30px sans-serif';ctx.fillText('구성 / 규격',430,y+47);
+ ctx.fillStyle='#6b7280';ctx.font='400 29px sans-serif';wrap(ctx,$('spec').value,430,y+90,700,38);y+=176;
+ if($('showInfo').checked&&infoRows.length){
+   ctx.fillStyle='#111827';ctx.font='900 36px sans-serif';ctx.fillText('상품 정보',430,y);y+=30;
+   infoRows.forEach(r=>{const [k,v]=r.split('|');y+=58;ctx.fillStyle='#f3f4f6';ctx.fillRect(70,y-42,220,56);ctx.strokeStyle='#e5e7eb';ctx.strokeRect(70,y-42,720,56);ctx.textAlign='left';ctx.fillStyle='#374151';ctx.font='800 27px sans-serif';ctx.fillText((k||'').trim(),92,y-4);ctx.fillStyle='#4b5563';ctx.font='400 27px sans-serif';ctx.fillText((v||'').trim(),318,y-4);ctx.textAlign='center'});
+   y+=64;
+ }
+ if(showHow){
+   ctx.fillStyle='#111827';ctx.font='900 40px sans-serif';ctx.fillText('사용법',430,y);y+=62;ctx.textAlign='left';
+   how.forEach((h,i)=>{ctx.fillStyle=main;ctx.font='900 31px sans-serif';ctx.fillText('STEP '+(i+1),86,y);ctx.fillStyle='#374151';ctx.font='400 30px sans-serif';wrap(ctx,h,252,y,516,40);y+=76});
+   y+=26;ctx.textAlign='center';
+ }
+ if(showFaq&&faqs.length){
+   ctx.fillStyle='#111827';ctx.font='900 40px sans-serif';ctx.fillText('자주 묻는 질문',430,y);y+=64;ctx.textAlign='left';
+   faqs.forEach(f=>{const [q,a]=f.split('|');ctx.fillStyle=main;ctx.font='800 30px sans-serif';y=wrap(ctx,'Q. '+(q||'').trim(),86,y,690,40);ctx.fillStyle='#4b5563';ctx.font='400 29px sans-serif';y=wrap(ctx,(a||'').trim(),86,y,690,40)+34});
+   ctx.textAlign='center';
+ }
+ if($('showShip').checked&&shipLines.length){
+   ctx.fillStyle='#111827';ctx.font='900 36px sans-serif';ctx.fillText('배송 / 교환 안내',430,y);y+=54;
+   ctx.fillStyle='#6b7280';ctx.font='400 28px sans-serif';shipLines.forEach(l=>{y=wrap(ctx,l,430,y,700,40)});y+=36;
+ }
+ if($('showCta').checked){ctx.fillStyle=main;ctx.beginPath();ctx.roundRect(150,y,560,92,46);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='900 34px sans-serif';ctx.fillText('지금 바로 만나보세요',430,y+59);y+=140;}
+ ctx.fillStyle='#9ca3af';ctx.font='400 25px sans-serif';wrap(ctx,$('notice').value,430,y,700,36);
+}
+function saveCanvas(canvas,name,type){const a=document.createElement('a');a.download=name;a.href=canvas.toDataURL(type||'image/png',0.92);a.click()}
+$('download').onclick=()=>{draw();saveCanvas($('preview'),'상세페이지.png')};
+$('downloadJpg').onclick=()=>{draw();saveCanvas($('preview'),'상세페이지.jpg','image/jpeg')};
+$('downloadSplit').onclick=()=>{draw();const c=$('preview'),chunk=2000,n=Math.ceil(c.height/chunk);for(let i=0;i<n;i++){const p=document.createElement('canvas');p.width=c.width;p.height=Math.min(chunk,c.height-i*chunk);p.getContext('2d').drawImage(c,0,i*chunk,c.width,p.height,0,0,c.width,p.height);setTimeout(()=>saveCanvas(p,'상세페이지-'+(i+1)+'.png'),i*350)}};
+
+const themeNames={coral:'코랄',green:'그린',navy:'네이비',pink:'핑크',brown:'브라운',mono:'모노'};
+function renderSwatches(){$('swatches').innerHTML='';Object.entries(themes).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='swatch'+($('theme').value===k?' on':'');b.innerHTML='<i style="background:linear-gradient(135deg,'+v[0]+' 55%,'+v[1]+' 55%)"></i>'+themeNames[k];b.onclick=()=>{$('theme').value=k;$('accent').value=v[0];save();renderSwatches();draw()};$('swatches').appendChild(b)})}
+renderSwatches();$('theme').addEventListener('change',renderSwatches);
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('width').value=b.dataset.w;document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));save();draw()});
+$('zoom').onclick=()=>$('preview').classList.toggle('zoom');
+$('copyText').onclick=async()=>{const t=[$('name').value,$('hook').value,'',...lines('points').map(p=>'· '+p),'',$('desc').value,'','구성/규격: '+$('spec').value].join('\n');try{await navigator.clipboard.writeText(t);$('copyText').textContent='복사됐어요'}catch(e){prompt('아래 문구를 복사하세요',t)}};
+$('exportJson').onclick=()=>{save();const blob=new Blob([localStorage.getItem('detail-maker')||'{}'],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='상세페이지-작업.json';a.click()};
+$('importJsonBtn').onclick=()=>$('importJson').click();
+$('importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);fields.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});checkFields.forEach(k=>{if(o[k]!=null)$(k).checked=!!o[k]});if(o.lengthMode){lengthMode=o.lengthMode;document.querySelectorAll('#lengthSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lengthMode))}save();renderSwatches();draw()}).catch(()=>alert('작업 파일을 읽지 못했어요'))};
+draw();
+</script>
+</body>
+</html>
