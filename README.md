@@ -1,5 +1,7 @@
 # 상세페이지 메이커
 
+**🔗 라이브 사이트:** [https://doowoki1.github.io/detail-page-maker/](https://doowoki1.github.io/detail-page-maker/)
+
 상품 사진과 장점을 넣으면 쇼핑몰용 세로 상세페이지 이미지를 브라우저에서 무료로 만드는 정적 사이트입니다.
 
 - 로그인 없음 · 워터마크 없음 · 횟수 제한 없음
